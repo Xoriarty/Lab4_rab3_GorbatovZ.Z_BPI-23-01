@@ -1,0 +1,35 @@
+﻿<Window x:Class="Lab4_rab1_GorbatovZ.Z_BPI_23_01.View.WindowEmployee"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab4_rab1_GorbatovZ.Z_BPI_23_01.View"
+        mc:Ignorable="d"
+        Title="WindowEmployee" Height="450" Width="800">
+    <StackPanel>
+        <ListView x:Name="lvEmployee" ItemsSource="{Binding Persons}" SelectedItem="{Binding SelectedPersonDpo}" >
+            <ListView.View>
+                <GridView>
+                    <GridView.Columns>
+                        <GridViewColumn Header="Код" Width="50" DisplayMemberBinding="{Binding Id}"/>
+                        <GridViewColumn Header="Фамилия" DisplayMemberBinding="{Binding LastName}"/>
+                        <GridViewColumn Header="Имя" DisplayMemberBinding="{Binding FirstName}"/>
+                        <GridViewColumn Header="Должность" Width="100" DisplayMemberBinding="{Binding RoleName}"/>
+                        <GridViewColumn Header="Дата рождения" DisplayMemberBinding="{Binding Birthday, StringFormat=dd.MM.yyyy}"/>
+                    </GridView.Columns>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <Grid Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button Name="btnAdd" Grid.Column="0" Content="Добавить" Height="25" Width="100" Command="{Binding AddPerson}"/>
+            <Button Name="btnEdit" Grid.Column="1" Content="Редактировать" Height="25" Width="100" Command="{Binding EditPerson}"/>
+            <Button Name="btnDelete" Grid.Column="2" Content="Удалить" Height="25" Width="100" Command="{Binding DeletePerson}"/>
+
+        </Grid>
+    </StackPanel>
+</Window>
